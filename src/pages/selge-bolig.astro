@@ -1,0 +1,376 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
+import employees from '../data/employees.json';
+import reviews from '../data/reviews.json';
+
+const brokers = employees.filter((e) => e.group !== 'medhjelper');
+const faces = employees.filter((e) => e.image).slice(0, 7);
+const quotes = ['Elise', 'Eivind', 'Anna'].map((n) => reviews.find((r) => r.name === n)).filter(Boolean);
+
+const steps = [
+  { t: 'Verdivurdering og salgsstrategi', d: 'Vi møter deg i boligen, ser mulighetene og legger en strategi tilpasset deg, boligen og markedet i området.' },
+  { t: 'Hvordan treffe de rette menneskene', d: 'Med Nordvik Ekstra og målrettet digital markedsføring når vi også kjøperne som ikke har boligen din i søket sitt.' },
+  { t: 'Om å overbevise på visning', d: 'Styling, foto og en gjennomtenkt visning gjør at kjøperne ser seg selv bo der – og husker boligen din.' },
+  { t: 'Hvordan oppnå best mulig pris', d: 'Vi følger opp interessentene tett og leder budrunden trygt, med deg informert hele veien.' },
+  { t: 'Kontraktsmøte', d: 'Vi går gjennom kontrakten med kjøper og selger, slik at alt er tydelig og avklart før signering.' },
+  { t: 'Overtakelse og oppgjør', d: 'En ryddig overtakelse og et trygt oppgjør, så du kan flytte videre uten bekymringer.' },
+];
+const app = [
+  { t: 'Den perfekte assistenten i salgsprosessen', d: 'Full oversikt over salgsprosessen med påminnelser og sjekklister, samt tett oppfølging fra megler.' },
+  { t: 'Se verdiutviklingen på boligen din. Uke for uke.', d: 'Se hvordan verdien på boligen din har utviklet seg over tid, og få personalisert rådgivning om dine muligheter.' },
+  { t: 'Få liveoppdateringer på boligannonsen din', d: 'Et unikt innblikk i interessen rundt boligen din og statistikk på annonsevisninger.' },
+];
+---
+<Base title="Selge bolig · Nordvik Nydalen" current="selge">
+
+  <!-- HERO -->
+  <section class="s-hero bg-teal on-dark">
+    <div class="wrap s-hero-grid">
+      <div>
+        <nav class="crumbs reveal" aria-label="Brødsmuler"><a href="/">Nordvik Nydalen</a><span>/</span><span aria-current="page">Selge bolig</span></nav>
+        <h1 class="h-xl reveal" style="--d:.06s">Skal du <span class="serif-i gold">selge</span> bolig?</h1>
+        <p class="lead s-lead reveal" style="--d:.12s">I Nordvik vet vi hva det er verdt med en trygg og effektiv salgsprosess. Avtal et møte med en megler som kjenner nabolaget ditt.</p>
+        <ul class="checks reveal" style="--d:.18s">
+          <li><Icon name="check" class="ic" />Avanserte digitale markedsføringsverktøy</li>
+          <li><Icon name="check" class="ic" />Attraktiv presentasjon av boligen</li>
+          <li><Icon name="check" class="ic" />God rådgivning før, under og etter salg</li>
+        </ul>
+        <div class="s-btns reveal" style="--d:.24s">
+          <a href="#verdivurdering" class="btn">Avtal møte <Icon name="arrow" /></a>
+          <a href="#prosess" class="btn btn-outline-light">Slik foregår salget</a>
+        </div>
+      </div>
+      <div class="frame reveal-img s-hero-img">
+        <img src="https://d2m73xhhraqkyh.cloudfront.net/uploads/_large/Birgitte-hammars-vei-stue-2.jpg" alt="Stue med store vinduer og utsikt, presentert av Nordvik" width="1620" height="1080" fetchpriority="high" />
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="proof reveal">
+        <li><span class="stars" aria-hidden="true"><Icon name="star" class="s" /><Icon name="star" class="s" /><Icon name="star" class="s" /><Icon name="star" class="s" /><Icon name="star-half" class="s" /></span><span><strong>4,88</strong> Nordvik Nydalen · 889 vurderinger</span></li>
+        <li><span><strong>4,87</strong> Nordvik totalt · 20 871 vurderinger</span></li>
+        <li><span><strong>18</strong> meglere og medarbeidere i Nydalen</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NORDVIK EKSTRA -->
+  <section class="section ekstra">
+    <div class="wrap ekstra-grid">
+      <div class="ekstra-copy">
+        <span class="eyebrow reveal">Nordvik Ekstra</span>
+        <h2 class="h-l reveal" style="--d:.06s">Vi når kjøperne som <span class="serif-i">ikke</span> leter etter boligen din</h2>
+        <p class="reveal ek-p" style="--d:.12s">Et vellykket boligsalg handler om å nå alle som virkelig ser verdien av hjemmet ditt. Analyser viser at rundt halvparten kjøper bolig mer eller mindre på impuls, eller kjøper noe annet enn de opprinnelig hadde tenkt.</p>
+        <p class="reveal ek-p" style="--d:.16s">Nordvik Ekstra når ut til mange som ellers ikke ville ha sett boligen, og leder dem dit boligen presenterer seg best – med store bildeflater, all informasjon og vår unike boligkalkulator.</p>
+        <dl class="ek-stats">
+          <div class="reveal" style="--d:.1s"><dt><span data-count="900">900</span>%</dt><dd>økt trafikk til boligens hjemmeside</dd></div>
+          <div class="reveal" style="--d:.18s"><dt><span data-count="11">11</span>%</dt><dd>flere nedlastninger av salgsoppgaven</dd></div>
+        </dl>
+        <a class="link-arrow reveal">Les mer om Nordvik Ekstra <Icon name="arrow" /></a>
+      </div>
+      <div class="ekstra-media">
+        <div class="frame reveal-img ek-img-a"><img src="https://d2m73xhhraqkyh.cloudfront.net/uploads/_large/175156231-10.jpg" alt="Stue presentert med Nordvik Ekstra" loading="lazy" /></div>
+        <div class="frame reveal-img ek-img-b" style="--d:.15s"><img src="https://d2m73xhhraqkyh.cloudfront.net/uploads/_large/Fredensborgveien-34-stue.jpg" alt="Kjøkken og stue med peis" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section bg-mist process" id="prosess">
+    <div class="wrap process-grid">
+      <div class="p-sticky">
+        <span class="eyebrow reveal">Salgsprosessen</span>
+        <h2 class="h-l reveal" style="--d:.06s">Veien til den <span class="serif-i">beste</span> prisen</h2>
+        <p class="muted reveal p-intro" style="--d:.12s">Seks steg, én megler som følger deg hele veien. Ungt talent og erfaring spiller på lag for å sikre et godt resultat.</p>
+        <div class="p-links reveal" style="--d:.18s">
+          <a href="#verdivurdering" class="btn btn-dark">Avtal møte <Icon name="arrow" /></a>
+          <a class="link-arrow">Se vår prisliste <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <ol class="steps" data-steps>
+        <span class="steps-line" aria-hidden="true"><i data-steps-fill></i></span>
+        {steps.map((s, i) => (
+          <li class="step" data-step>
+            <span class="step-n">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="h-m">{s.t}</h3>
+              <p>{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <section class="section bg-teal on-dark app">
+    <div class="wrap app-grid">
+      <div class="frame reveal-img app-img"><img src="https://d2m73xhhraqkyh.cloudfront.net/contentAssets/_large/Markedsforing.png" alt="Nordvik-appen viser status for markedsføringen av boligen" loading="lazy" /></div>
+      <div>
+        <span class="eyebrow reveal">Nordvik-appen</span>
+        <h2 class="h-l reveal" style="--d:.06s">Selg og flytt <span class="serif-i gold">smartere</span></h2>
+        <p class="lead app-lead reveal" style="--d:.12s">Full oversikt over prosessen til enhver tid, enkel tilgang til megler og gode tilbud på finansiering, vasking og flytting.</p>
+        <ul class="app-list">
+          {app.map((a, i) => (
+            <li class="reveal" style={`--d:${0.1 + i * 0.06}s`}>
+              <span class="idx">0{i + 1}</span>
+              <div><h3 class="h-s">{a.t}</h3><p>{a.d}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORTASJE -->
+  <section class="section reportasje">
+    <div class="wrap rep-grid">
+      <div>
+        <span class="eyebrow reveal">Boligreportasje</span>
+        <h2 class="h-l reveal" style="--d:.06s">Økt oppmerksomhet for det helt spesielle</h2>
+        <p class="lead rep-lead reveal" style="--d:.12s">Har boligen det lille ekstra, en helt spesiell sjarm eller noe litt særegent? Da kan en boligreportasje være det som setter fart på salget.</p>
+      </div>
+      <div class="frame reveal-img rep-img zoom"><img src="https://d2m73xhhraqkyh.cloudfront.net/contentAssets/_large/Gabels-gate-9A-stue.jpg" alt="Stue med blå vegger fra en boligreportasje" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section-tight bg-sand quotes">
+    <div class="wrap">
+      <span class="eyebrow reveal">Boligselgere om meglerne i Nydalen</span>
+      <ul class="q-grid">
+        {quotes.map((q, i) => (
+          <li class="reveal" style={`--d:${i * 0.08}s`}>
+            <span class="stars" aria-hidden="true"><Icon name="star" class="s" /><Icon name="star" class="s" /><Icon name="star" class="s" /><Icon name="star" class="s" /><Icon name="star" class="s" /></span>
+            <blockquote>{q.text}</blockquote>
+            <p class="q-by"><strong>{q.name}</strong> · {q.date}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="section form-sec" id="verdivurdering">
+    <div class="wrap form-grid">
+      <div class="form-info">
+        <span class="eyebrow reveal">Verdivurdering</span>
+        <h2 class="h-l reveal" style="--d:.06s">Bestill <span class="serif-i">verdivurdering</span></h2>
+        <p class="lead reveal" style="--d:.12s">Bestill verdivurdering hos en megler som ser mulighetene i boligen din.</p>
+        <ul class="checks dark reveal" style="--d:.18s">
+          <li><Icon name="check" class="ic" />Uforpliktende møte med megler</li>
+          <li><Icon name="check" class="ic" />Motta tips og råd</li>
+          <li><Icon name="check" class="ic" />Sett av 30–60 minutter</li>
+        </ul>
+        <div class="faces reveal" style="--d:.24s">
+          <a href="/#meglere" class="face-row" aria-label="Møt meglerne i Nydalen">
+            {faces.map((f) => <img src={f.image} alt="" loading="lazy" width="56" height="56" />)}
+          </a>
+          <p>Du blir kontaktet av en av <a href="/#meglere" class="link-arrow">meglerne i Nydalen <Icon name="arrow" /></a></p>
+        </div>
+        <div class="direct reveal">
+          <span>Vil du heller ringe?</span>
+          <a href="tel:48100222">481 00 222</a>
+        </div>
+      </div>
+
+      <div class="form-card reveal" style="--d:.1s">
+        <form novalidate data-form>
+          <button type="button" class="vipps">Hent kontaktinfo med <strong>Vipps</strong></button>
+          <div class="or"><span>eller fyll ut manuelt</span></div>
+          <div class="row2">
+            <div class="field"><label for="f-name">Navn</label><input id="f-name" name="name" autocomplete="name" required /><span class="err">Skriv inn navnet ditt</span></div>
+            <div class="field"><label for="f-tel">Telefon</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9 +]{8,}" /><span class="err">Skriv inn et gyldig telefonnummer</span></div>
+          </div>
+          <div class="field"><label for="f-mail">E-post</label><input id="f-mail" name="email" type="email" autocomplete="email" required /><span class="err">Skriv inn en gyldig e-postadresse</span></div>
+          <div class="row2">
+            <div class="field"><label for="f-addr">Adresse til boligen</label><input id="f-addr" name="addr" autocomplete="street-address" required /><span class="err">Skriv inn adressen</span></div>
+            <div class="field"><label for="f-zip">Postnummer</label><input id="f-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="4" /></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="f-when">Når vil du selge?</label>
+              <select id="f-when" name="when"><option>Innen 3 måneder</option><option>Om 3–6 måneder</option><option>Om mer enn 6 måneder</option><option>Jeg er usikker</option></select>
+            </div>
+            <div class="field"><label for="f-broker">Ønsket megler</label>
+              <select id="f-broker" name="broker"><option>Ingen preferanse</option>{brokers.map((b) => <option>{b.name}</option>)}</select>
+            </div>
+          </div>
+          <label class="consent"><input type="checkbox" required /><span>Jeg samtykker til at Nordvik kontakter meg om verdivurdering.</span></label>
+          <button type="submit" class="btn btn-dark submit">Send forespørsel <Icon name="arrow" /></button>
+        </form>
+        <div class="done" data-done hidden tabindex="-1">
+          <Mark class="done-mark" />
+          <h3 class="h-m">Takk<span data-done-name></span>!</h3>
+          <p>Forespørselen er mottatt. En megler i Nydalen tar kontakt med deg for å avtale tidspunkt.</p>
+          <a href="/boliger" class="link-arrow">Se boligene vi har for salg <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .gold { color: var(--gold); }
+  .s-hero { padding-top: calc(var(--header-h) + 44px + clamp(40px, 5vw, 72px)); }
+  .crumbs { display: flex; gap: 10px; font-size: 14px; color: rgba(255,255,255,.6); margin-bottom: 32px; }
+  .crumbs a:hover { color: var(--gold); }
+  .crumbs [aria-current] { color: var(--white); }
+  .s-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 5vw, 88px); align-items: end; }
+  .s-hero h1 { font-size: clamp(52px, 7vw, 112px); }
+  .s-lead { color: rgba(255,255,255,.85); margin-top: 32px; max-width: 40ch; }
+  .checks { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; font-size: 16px; }
+  .checks li { display: flex; gap: 14px; align-items: center; }
+  .checks :global(.ic) { width: 18px; height: 18px; color: var(--gold); flex: none; padding: 3px; border: 1px solid currentColor; border-radius: 50%; box-sizing: content-box; }
+  .checks.dark :global(.ic) { color: var(--teal); }
+  .s-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 40px; }
+  .s-hero-img { aspect-ratio: 4 / 5; border-radius: var(--radius); }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: clamp(56px, 6vw, 88px); border-top: 1px solid rgba(255,255,255,.14); }
+  .proof li { display: flex; align-items: center; gap: 12px; padding: 26px 0; font-size: 15px; color: rgba(255,255,255,.75); }
+  .proof li + li { padding-left: 28px; border-left: 1px solid rgba(255,255,255,.14); }
+  .proof strong { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--white); margin-right: 6px; }
+  .proof :global(.s) { width: 15px; height: 15px; }
+
+  /* Ekstra */
+  .ekstra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .ekstra-copy h2 { margin: 24px 0 28px; }
+  .ek-p { color: var(--teal-3); margin-bottom: 16px; max-width: 54ch; }
+  .ek-stats { display: grid; grid-template-columns: 1fr 1fr; margin: 36px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ek-stats > div { padding: 28px 0; }
+  .ek-stats > div + div { padding-left: 32px; border-left: 1px solid var(--line); }
+  .ek-stats dt { font-family: var(--serif); font-weight: 300; font-size: clamp(52px, 5.4vw, 84px); line-height: 1; }
+  .ek-stats dt span { font-feature-settings: 'tnum'; }
+  .ek-stats dd { margin: 10px 0 0; font-size: 14px; color: var(--grey); }
+  .ekstra-media { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
+  .ek-img-a { aspect-ratio: 3 / 4; border-radius: var(--radius); }
+  .ek-img-b { aspect-ratio: 3 / 4; border-radius: var(--radius); margin-top: 96px; }
+
+  /* Process */
+  .process-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
+  .p-sticky { position: sticky; top: 120px; }
+  .p-sticky h2 { margin: 24px 0; }
+  .p-intro { max-width: 40ch; }
+  .p-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; margin-top: 36px; }
+  .steps { position: relative; list-style: none; margin: 0; padding: 0 0 0 72px; }
+  .steps-line { position: absolute; left: 22px; top: 12px; bottom: 12px; width: 1px; background: var(--line); }
+  .steps-line i { position: absolute; inset: 0; background: var(--gold); transform-origin: top; transform: scaleY(0); }
+  .step { position: relative; padding: 0 0 clamp(48px, 6vw, 80px); }
+  .step:last-child { padding-bottom: 0; }
+  .step-n { position: absolute; left: -72px; top: 0; width: 45px; height: 45px; border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 15px; background: var(--mist-2); border: 1px solid var(--line); color: var(--teal-3); transition: background .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease); }
+  .step.active .step-n { background: var(--teal); border-color: var(--teal); color: var(--gold); }
+  .step h3 { margin-bottom: 12px; opacity: .45; transition: opacity .6s var(--ease); }
+  .step p { color: var(--teal-3); max-width: 46ch; opacity: .45; transition: opacity .6s var(--ease); }
+  .step.active h3, .step.active p { opacity: 1; }
+
+  /* App */
+  .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
+  .app-img { aspect-ratio: 1; border-radius: var(--radius); }
+  .app h2 { margin: 24px 0; }
+  .app-lead { color: rgba(255,255,255,.8); }
+  .app-list { margin-top: 40px; border-top: 1px solid rgba(255,255,255,.14); }
+  .app-list li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,.14); transition: padding .5s var(--ease); }
+  .app-list li:hover { padding-left: 10px; }
+  .app-list h3 { color: var(--white); margin-bottom: 8px; }
+  .app-list p { color: rgba(255,255,255,.7); font-size: 16px; }
+
+  /* Reportasje */
+  .rep-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .rep-grid h2 { margin: 24px 0; }
+  .rep-lead { color: var(--teal-3); }
+  .rep-img { aspect-ratio: 3 / 2; border-radius: var(--radius); }
+
+  /* Quotes */
+  .q-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; }
+  .q-grid li { display: flex; flex-direction: column; gap: 18px; }
+  .q-grid blockquote { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 19px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
+  .q-by { font-size: 14px; color: var(--grey); margin-top: auto; }
+  .q-by strong { color: var(--teal); font-weight: 500; }
+  .quotes :global(.s) { width: 15px; height: 15px; }
+  .quotes .stars { color: #b8915f; }
+
+  /* Form */
+  .form-grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
+  .form-info h2 { margin: 24px 0; }
+  .form-info .lead { color: var(--teal-3); }
+  .form-info .checks { font-size: 17px; }
+  .faces { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
+  .face-row { display: flex; }
+  .face-row img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid var(--white); margin-left: -12px; transition: transform .45s var(--ease); background: var(--teal); }
+  .face-row img:first-child { margin-left: 0; }
+  .face-row:hover img { transform: translateX(calc(var(--k, 0) * 1px)); }
+  .face-row img:hover { transform: translateY(-6px) !important; }
+  .faces p { font-size: 15px; color: var(--grey); }
+  .direct { margin-top: 32px; display: flex; flex-direction: column; gap: 4px; }
+  .direct span { font-size: 14px; color: var(--grey); }
+  .direct a { font-family: var(--serif); font-size: 34px; font-weight: 300; transition: color .3s; }
+  .direct a:hover { color: var(--teal-3); }
+
+  .form-card { background: var(--mist-2); border-radius: 8px; padding: clamp(28px, 4vw, 56px); }
+  form { display: flex; flex-direction: column; gap: 20px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .vipps { height: 54px; border: 0; border-radius: 999px; background: #ff5b24; color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: filter .3s var(--ease), transform .3s var(--ease); }
+  .vipps:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .or { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--grey); }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--teal-3); cursor: pointer; }
+  .consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--teal); flex: none; }
+  .consent.invalid span { color: #9c4543; }
+  .submit { align-self: flex-start; margin-top: 4px; }
+  .done { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding-block: 24px; outline: none; }
+  .done :global(.done-mark) { width: 56px; height: 56px; color: var(--gold); animation: spin-in 1.2s var(--ease); }
+  @keyframes spin-in { from { transform: rotate(-120deg) scale(.6); opacity: 0; } }
+  .done p { color: var(--teal-3); }
+
+  @media (max-width: 960px) {
+    .s-hero-grid, .ekstra-grid, .process-grid, .app-grid, .rep-grid, .form-grid { grid-template-columns: 1fr; }
+    .s-hero { padding-top: calc(72px + 40px); }
+    .s-hero-img { aspect-ratio: 4 / 3; }
+    .proof { grid-template-columns: 1fr; }
+    .proof li + li { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.14); }
+    .p-sticky { position: static; }
+    .q-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .row2 { grid-template-columns: 1fr; } .steps { padding-left: 60px; } .step-n { left: -60px; width: 40px; height: 40px; } .steps-line { left: 20px; } }
+</style>
+
+<script is:inline>
+  (() => {
+    // Process: progress line + active steps
+    const wrap = document.querySelector('[data-steps]');
+    const fill = document.querySelector('[data-steps-fill]');
+    const steps = [...document.querySelectorAll('[data-step]')];
+    const onScroll = () => {
+      const r = wrap.getBoundingClientRect();
+      const mid = window.innerHeight * 0.6;
+      const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      fill.style.transform = `scaleY(${p})`;
+      steps.forEach((s) => s.classList.toggle('active', s.getBoundingClientRect().top < mid));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Faces: spread on hover
+    document.querySelectorAll('.face-row img').forEach((img, i) => img.style.setProperty('--k', i * 6));
+
+    // Form validation + success
+    const form = document.querySelector('[data-form]');
+    const done = document.querySelector('[data-done]');
+    const check = (el) => {
+      const f = el.closest('.field') || el.closest('.consent');
+      const ok = el.checkValidity();
+      f?.classList.toggle('invalid', !ok);
+      return ok;
+    };
+    form.querySelectorAll('input[required]').forEach((el) => el.addEventListener('blur', () => el.value && check(el)));
+    form.querySelectorAll('input[required]').forEach((el) => el.addEventListener('input', () => el.closest('.invalid') && check(el)));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const els = [...form.querySelectorAll('input[required]')];
+      const bad = els.filter((el) => !check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      const first = form.querySelector('#f-name').value.trim().split(' ')[0];
+      document.querySelector('[data-done-name]').textContent = first ? `, ${first}` : '';
+      form.hidden = true; done.hidden = false; done.focus();
+    });
+    form.querySelector('.vipps').addEventListener('click', () => form.querySelector('#f-name').focus());
+  })();
+</script>

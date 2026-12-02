@@ -1,0 +1,164 @@
+[
+ {
+  "name": "Stian Juell Larsen",
+  "role": "Daglig leder / Eiendomsmegler / Partner",
+  "email": "s.larsen@nordvikbolig.no",
+  "phone": "472 32 366",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/stian-larsen-652835418294-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Cato Rojahn",
+  "role": "Fagansvarlig / Eiendomsmegler MNEF / Partner",
+  "email": "c.rojahn@nordvikbolig.no",
+  "phone": "414 74 069",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/cato-rojahn-652835418285-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Isan Kvamme Alim",
+  "role": "Salgsleder / Eiendomsmegler / Partner",
+  "email": "i.kvamme@nordvikbolig.no",
+  "phone": "994 88 712",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/isan-kvamme-alim-652835418288-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Paal Henning Molvær Jørgensen",
+  "role": "Eiendomsmegler / Partner",
+  "email": "p.jorgensen@nordvikbolig.no",
+  "phone": "975 81 254",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/paal-henning-molvaer-jorgensen-652835418292-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Lise Kjær Hjelmseth",
+  "role": "Eiendomsmegler / Partner",
+  "email": "l.hjelmseth@nordvikbolig.no",
+  "phone": "924 51 249",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/lise-kjaer-hjelmseth-652835418290-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Elisabeth Hjertenes",
+  "role": "Eiendomsmegler / Partner",
+  "email": "e.hjertenes@nordvikbolig.no",
+  "phone": "926 94 242",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/elisabeth-hjertenes-652835418286-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Konstantin Karlsson",
+  "role": "Eiendomsmegler / Partner",
+  "email": "k.karlsson@nordvikbolig.no",
+  "phone": "404 33 455",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/konstantin-karlsson-652835418289-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Amalie Sofie von Ahnen",
+  "role": "Eiendomsmegler / Partner",
+  "email": "a.ahnen@nordvikbolig.no",
+  "phone": "478 23 468",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/amalie-sofie-von-ahnen-652835418283-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Sander O. Berntsen",
+  "role": "Eiendomsmegler / Fagmedarbeider / Partner",
+  "email": "s.berntsen@nordvikbolig.no",
+  "phone": "480 79 642",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/sander-o-berntsen-652835418293-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Alexandra Øren Hammer",
+  "role": "Kontorsjef / Eiendomsmeglerfullmektig",
+  "email": "a.hammer@nordvikbolig.no",
+  "phone": "901 02 797",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/alexandra-oren-hammer-652835418281-medium.jpg",
+  "group": "fullmektig",
+  "partner": false
+ },
+ {
+  "name": "Amalie Marthinsen",
+  "role": "Eiendomsmegler / Partner",
+  "email": "a.marthinsen@nordvikbolig.no",
+  "phone": "472 00 032",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/amalie-marthinsen-652835418282-medium.jpg",
+  "group": "megler",
+  "partner": true
+ },
+ {
+  "name": "Mathilde Louise Skavås",
+  "role": "Eiendomsmeglerfullmektig",
+  "email": "m.skavaas@nordvikbolig.no",
+  "phone": "953 06 828",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/mathilde-louise-skavas-652835418291-medium.jpg",
+  "group": "fullmektig",
+  "partner": false
+ },
+ {
+  "name": "Ingunn Tennebø",
+  "role": "Eiendomsmeglerfullmektig",
+  "email": "i.tennebo@nordvikbolig.no",
+  "phone": "954 15 006",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/ingunn-tennebo-652835418287-medium.jpg",
+  "group": "fullmektig",
+  "partner": false
+ },
+ {
+  "name": "Jonas Frydenlund",
+  "role": "Eiendomsmeglerfullmektig",
+  "email": "j.frydenlund@nordvikbolig.no",
+  "phone": "901 21 481",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/jonas-frydenlund-657130428586-medium.jpg",
+  "group": "fullmektig",
+  "partner": false
+ },
+ {
+  "name": "Elise Alette Hansen",
+  "role": "Eiendomsmegler",
+  "email": "e.hansen@nordvikbolig.no",
+  "phone": "948 32 273",
+  "image": "https://d1j4wdkidt72cf.cloudfront.net/employees/elise-alette-hansen-657130435229-medium.jpg",
+  "group": "megler",
+  "partner": false
+ },
+ {
+  "name": "Maren Bø Håheim",
+  "role": "Medhjelper",
+  "email": "m.haheim@nordvikbolig.no",
+  "phone": "477 08 063",
+  "image": null,
+  "group": "medhjelper",
+  "partner": false
+ },
+ {
+  "name": "Stian Alexander Holth",
+  "role": "Medhjelper",
+  "email": "s.holth@nordvikbolig.no",
+  "phone": "467 99 390",
+  "image": null,
+  "group": "medhjelper",
+  "partner": false
+ },
+ {
+  "name": "Julie Moy Skeie",
+  "role": "Medhjelper",
+  "email": "j.skeie@nordvikbolig.no",
+  "phone": "400 51 289",
+  "image": null,
+  "group": "medhjelper",
+  "partner": false
+ }
+]

@@ -1,0 +1,72 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const big = [
+  { label: 'Boliger', href: '/boliger' },
+  { label: 'Nybygg' },
+  { label: 'Fritid' },
+  { label: 'Selge bolig', href: '/selge-bolig' },
+  { label: 'Verdivurdering' },
+  { label: 'Finansiering' },
+];
+const small = ['Kontorer', 'Magasinet', 'Interiørgalleri', 'Om Nordvik', 'Ledige stillinger', 'Nordvik-appen', 'Nyhetsbrev'];
+const legal = ['Prisliste', 'Personvern', 'Åpenhetsloven', 'Brukervilkår'];
+---
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="top">
+      <div class="brandcol">
+        <a href="/" class="f-logo" aria-label="Nordvik Nydalen"><Logo class="logo" /></a>
+        <p class="tagline">Eiendomsmegleren for deg som er mer opptatt av bolig enn andre.</p>
+        <div class="office">
+          <span class="eyebrow light">Nordvik Nydalen</span>
+          <a href="https://www.google.com/maps/search/?api=1&query=Nydalsveien+33,+0484+OSLO" target="_blank" rel="noopener">Nydalsveien 33, 0484 Oslo</a>
+          <a href="tel:48100222">481 00 222</a>
+          <a href="mailto:nydalen@nordvikbolig.no">nydalen@nordvikbolig.no</a>
+        </div>
+      </div>
+      <ul class="big">
+        {big.map((i) => <li>{i.href ? <a href={i.href}>{i.label}</a> : <a>{i.label}</a>}</li>)}
+      </ul>
+      <div class="smallcol">
+        <ul class="small">
+          {small.map((s) => <li><a>{s}</a></li>)}
+        </ul>
+        <div class="social">
+          <a aria-label="Facebook"><Icon name="facebook" class="ic" /></a>
+          <a aria-label="Instagram"><Icon name="instagram" class="ic" /></a>
+        </div>
+      </div>
+    </div>
+    <hr class="rule" />
+    <div class="bottom">
+      <span>© {new Date().getFullYear()} Nordre Aker Eiendomsmegling AS · Fagansvarlig: Cato Rojahn</span>
+      <ul class="legal">{legal.map((l) => <li><a>{l}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--teal); color: var(--white); padding-block: clamp(72px, 8vw, 120px) 32px; }
+  .top { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 48px; padding-bottom: 64px; }
+  .f-logo { color: var(--gold); display: inline-block; }
+  .f-logo :global(.logo) { width: 170px; }
+  .tagline { font-family: var(--serif); font-size: 22px; line-height: 1.3; font-weight: 300; max-width: 22ch; margin-top: 28px; color: rgba(255,255,255,.88); }
+  .office { display: flex; flex-direction: column; gap: 6px; margin-top: 40px; font-size: 15px; color: rgba(255,255,255,.8); }
+  .office .eyebrow { margin-bottom: 8px; }
+  .office a:hover { color: var(--gold); }
+  .big a { display: inline-block; font-family: var(--serif); font-weight: 300; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.3; color: var(--white); transition: color .35s var(--ease), transform .45s var(--ease); }
+  .big a:not([href]) { cursor: default; }
+  .big a:hover { color: var(--gold); transform: translateX(6px); }
+  .small { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .small a, .legal a { color: rgba(255,255,255,.78); transition: color .3s var(--ease); }
+  .small a:hover, .legal a:hover { color: var(--gold); }
+  .social { display: flex; gap: 12px; margin-top: 32px; }
+  .social a { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: grid; place-items: center; color: var(--gold); transition: background .35s var(--ease), color .35s var(--ease); }
+  .social a:hover { background: var(--gold); color: var(--teal); }
+  .social :global(.ic) { width: 15px; height: 15px; }
+  .bottom { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 28px; font-size: 13px; color: rgba(255,255,255,.6); }
+  .legal { display: flex; gap: 24px; flex-wrap: wrap; }
+  @media (max-width: 900px) { .top { grid-template-columns: 1fr 1fr; } .brandcol { grid-column: 1 / -1; } }
+  @media (max-width: 560px) { .top { grid-template-columns: 1fr; } }
+</style>

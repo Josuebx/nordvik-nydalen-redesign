@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+const { e, large = false } = Astro.props;
+---
+<a class="estate zoom" href={e.href} target="_blank" rel="noopener"
+   data-estate data-kind={e.kind} data-price={e.price} data-size={e.size ?? 0} data-bed={e.bedrooms}
+   data-q={`${e.street} ${e.area} ${e.title}`.toLowerCase()}>
+  <div class="frame ph">
+    <img src={large ? e.imgLarge : e.img} alt={`${e.street}, ${e.area}`} loading="lazy" decoding="async" width="780" height="520" />
+  </div>
+  <div class="body">
+    <div class="top">
+      <span class="area">{e.area}</span>
+      {e.kind !== 'Bolig' && <span class="kind">{e.kind}</span>}
+    </div>
+    <h3 class="street">{e.street}</h3>
+    <p class="title">{e.title}</p>
+    <div class="meta">
+      <span class="price">{e.priceLabel}</span>
+      <span class="spec">
+        {e.sizeLabel && <span><Icon name="area" class="ic" />{e.sizeLabel}</span>}
+        {e.bedrooms > 0 && <span><Icon name="bed" class="ic" />{e.bedrooms} sov</span>}
+      </span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .estate { display: flex; flex-direction: column; color: var(--teal); }
+  .ph { aspect-ratio: 3 / 2; border-radius: var(--radius); }
+  .body { padding-top: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .top { display: flex; gap: 12px; align-items: center; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--teal-3); }
+  .kind { padding: 4px 10px; border-radius: 999px; background: var(--sand); letter-spacing: .06em; color: var(--teal); }
+  .street { font-size: 24px; font-weight: 400; line-height: 1.2; background-image: linear-gradient(var(--gold), var(--gold)); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size .6s var(--ease); display: inline; }
+  .estate:hover .street { background-size: 100% 1px; }
+  .title { font-size: 15px; line-height: 1.5; color: var(--grey); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .price { font-family: var(--serif); font-size: 20px; font-weight: 400; font-feature-settings: 'tnum'; }
+  .spec { display: flex; gap: 16px; font-size: 14px; color: var(--teal-3); }
+  .spec span { display: inline-flex; align-items: center; gap: 6px; }
+  .spec :global(.ic) { width: 15px; height: 15px; }
+</style>

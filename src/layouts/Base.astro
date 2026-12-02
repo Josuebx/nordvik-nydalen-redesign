@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title = 'Nordvik Nydalen', description = 'Nordvik Nydalen – eiendomsmegleren for deg som er mer opptatt av bolig enn andre.', current = '' } = Astro.props;
+---
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#002D32" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/png" sizes="32x32" href="https://static.nordvikbolig.no/icons/favicon-32x32.png" />
+    <link rel="preconnect" href="https://static.nordvikbolig.no" crossorigin />
+    <link rel="preconnect" href="https://d1j4wdkidt72cf.cloudfront.net" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://static.nordvikbolig.no/fonts/basel-classic/basel-classic-light-webfont.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://static.nordvikbolig.no/fonts/basel-grotesk/basel-grotesk-regular-webfont.woff2" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Hopp til innhold</a>
+    <Header current={current} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (() => {
+        // Header: solid after hero, hides on scroll down, shows on scroll up
+        const header = document.querySelector('[data-header]');
+        let lastY = window.scrollY;
+        const onScroll = () => {
+          const y = window.scrollY;
+          header.classList.toggle('scrolled', y > 40);
+          if (!header.classList.contains('menu-open')) {
+            header.classList.toggle('hide', y > 400 && y > lastY + 2);
+            if (y < lastY - 2) header.classList.remove('hide');
+          }
+          lastY = y;
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Mobile menu
+        const burger = document.querySelector('[data-burger]');
+        const menu = document.querySelector('[data-mobile-menu]');
+        const toggle = (open) => {
+          header.classList.toggle('menu-open', open);
+          burger.setAttribute('aria-expanded', String(open));
+          burger.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
+          menu.setAttribute('aria-hidden', String(!open));
+          document.body.style.overflow = open ? 'hidden' : '';
+        };
+        burger?.addEventListener('click', () => toggle(!header.classList.contains('menu-open')));
+        menu?.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => toggle(false)));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+
+        // Reveal on scroll
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        document.querySelectorAll('.reveal, .reveal-img').forEach((el) => io.observe(el));
+
+        // Count-up numbers
+        const fmt = (n, dec) => n.toLocaleString('nb-NO', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        const cio = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return;
+            const el = en.target; cio.unobserve(el);
+            const to = parseFloat(el.dataset.count); const dec = +(el.dataset.dec || 0);
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce) { el.textContent = fmt(to, dec); return; }
+            const t0 = performance.now(); const dur = 1600;
+            const tick = (t) => {
+              const p = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - p, 3);
+              el.textContent = fmt(to * e, dec);
+              if (p < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        }, { threshold: 0.4 });
+        document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
+
+        // Horizontal rails (drag + arrows + progress)
+        document.querySelectorAll('[data-rail]').forEach((root) => {
+          const track = root.querySelector('[data-track]');
+          const prev = root.querySelector('[data-prev]');
+          const next = root.querySelector('[data-next]');
+          const bar = root.querySelector('[data-progress]');
+          const step = () => (track.querySelector(':scope > *')?.getBoundingClientRect().width || 300) + 24;
+          prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+          next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+          const upd = () => {
+            const max = track.scrollWidth - track.clientWidth;
+            const p = max > 0 ? track.scrollLeft / max : 0;
+            if (bar) bar.style.transform = `scaleX(${Math.max(0.08, (track.clientWidth / track.scrollWidth) + p * (1 - track.clientWidth / track.scrollWidth))})`;
+            if (prev) prev.disabled = track.scrollLeft < 4;
+            if (next) next.disabled = track.scrollLeft > max - 4;
+          };
+          track.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
+          // drag to scroll on desktop
+          let down = false, sx = 0, sl = 0, moved = false;
+          track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.classList.add('dragging'); });
+          window.addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; track.scrollLeft = sl - dx; });
+          window.addEventListener('pointerup', () => { down = false; track.classList.remove('dragging'); });
+          track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+        });
+      })();
+    </script>
+    <style is:global>
+      .skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--gold); color: var(--teal); padding: 10px 16px; border-radius: 999px; font-weight: 500; transition: top .3s; }
+      .skip:focus { top: 12px; }
+      [data-track] { scroll-snap-type: x mandatory; overflow-x: auto; scrollbar-width: none; }
+      [data-track]::-webkit-scrollbar { display: none; }
+      [data-track] > * { scroll-snap-align: start; }
+      [data-track].dragging { scroll-snap-type: none; cursor: grabbing; }
+      [data-track].dragging * { user-select: none; pointer-events: none; }
+      .rail-ctrl { display: flex; align-items: center; gap: 20px; }
+      .rail-progress { position: relative; width: 160px; height: 1px; background: var(--line); overflow: hidden; }
+      .on-dark .rail-progress { background: rgba(255,255,255,.18); }
+      .rail-progress i { position: absolute; inset: 0; background: currentColor; transform-origin: left; transform: scaleX(.2); transition: transform .3s var(--ease); }
+      .rail-btn { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; color: inherit; transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), opacity .3s; }
+      .on-dark .rail-btn { border-color: rgba(255,255,255,.25); }
+      .rail-btn:hover:not(:disabled) { background: var(--teal); color: var(--white); border-color: var(--teal); }
+      .on-dark .rail-btn:hover:not(:disabled) { background: var(--gold); color: var(--teal); border-color: var(--gold); }
+      .rail-btn:disabled { opacity: .3; cursor: default; }
+      .rail-btn svg { width: 16px; height: 16px; }
+    </style>
+  </body>
+</html>

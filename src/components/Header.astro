@@ -1,0 +1,169 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const { current = '' } = Astro.props;
+
+// Same menu as nordvikbolig.no — only two items have their own page in this redesign.
+const primary = [
+  { label: 'Boliger', href: '/boliger', key: 'boliger' },
+  { label: 'Nybygg' },
+  { label: 'Fritid' },
+  { label: 'Næring' },
+  { label: 'Selge bolig', href: '/selge-bolig', key: 'selge' },
+  { label: 'Verdivurdering' },
+  { label: 'Finansiering' },
+];
+const secondary = [
+  { label: 'Prisstatistikk' },
+  { label: 'Kundeomtaler' },
+  { label: 'Kontorer' },
+  { label: 'Nordvikundersøkelsen' },
+  { label: 'Om Nordvik' },
+];
+---
+<header class="site-header" data-header>
+  <div class="utility">
+    <div class="wrap utility-in">
+      <a href="/" class="office-tag"><span class="dot" aria-hidden="true"></span>Nordvik Nydalen · Nydalsveien 33</a>
+      <nav aria-label="Sekundær">
+        <ul class="sec">
+          {secondary.map((i) => <li><a class="u-link">{i.label}</a></li>)}
+          <li><a class="u-link tel" href="tel:48100222"><Icon name="phone" class="ic" />481 00 222</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="wrap bar-in">
+      <a href="/" class="brand" aria-label="Nordvik Nydalen – til forsiden">
+        <Logo class="logo" />
+      </a>
+
+      <nav aria-label="Hovedmeny" class="primary-nav">
+        <ul>
+          {primary.map((i) => (
+            <li>
+              {i.href
+                ? <a href={i.href} class:list={['p-link', { active: current === i.key }]} aria-current={current === i.key ? 'page' : undefined}>{i.label}</a>
+                : <a class="p-link">{i.label}</a>}
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="bar-cta">
+        <a href="/selge-bolig#verdivurdering" class="btn btn-sm">Bestill verdivurdering</a>
+        <button class="burger" aria-label="Åpne meny" aria-expanded="false" aria-controls="mobile-menu" data-burger>
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu aria-hidden="true">
+    <div class="wrap mm-in">
+      <ul class="mm-primary">
+        {primary.map((i, n) => (
+          <li style={`--i:${n}`}>
+            {i.href
+              ? <a href={i.href} class:list={[{ active: current === i.key }]}><span class="idx">0{n + 1}</span>{i.label}</a>
+              : <a><span class="idx">0{n + 1}</span>{i.label}</a>}
+          </li>
+        ))}
+      </ul>
+      <ul class="mm-secondary">
+        {secondary.map((i, n) => <li style={`--i:${n + 7}`}><a>{i.label}</a></li>)}
+      </ul>
+      <div class="mm-foot">
+        <a href="tel:48100222">481 00 222</a>
+        <a href="mailto:nydalen@nordvikbolig.no">nydalen@nordvikbolig.no</a>
+        <a href="/selge-bolig#verdivurdering" class="btn">Bestill verdivurdering <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50; color: var(--white);
+    transition: transform .55s var(--ease), background-color .45s var(--ease), box-shadow .45s var(--ease);
+  }
+  .site-header.scrolled { background: rgba(0, 45, 50, .96); backdrop-filter: saturate(1.2) blur(10px); box-shadow: 0 1px 0 rgba(255,255,255,.06); }
+  .site-header.hide { transform: translateY(-100%); }
+  .site-header.menu-open { transform: none; background: var(--teal); }
+
+  /* utility */
+  .utility { border-bottom: 1px solid rgba(255,255,255,.1); overflow: hidden; max-height: 44px; transition: max-height .5s var(--ease), opacity .4s var(--ease); }
+  .site-header.scrolled .utility { max-height: 0; opacity: 0; border-color: transparent; }
+  .utility-in { display: flex; justify-content: space-between; align-items: center; height: 44px; font-size: 13px; }
+  .office-tag { display: inline-flex; align-items: center; gap: 10px; color: rgba(255,255,255,.75); letter-spacing: .02em; }
+  .office-tag .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(215,177,128,.18); }
+  .sec { display: flex; gap: 26px; align-items: center; }
+  .u-link { position: relative; color: rgba(255,255,255,.75); transition: color .3s var(--ease); display: inline-flex; align-items: center; gap: 8px; }
+  .u-link:hover { color: var(--gold); }
+  .u-link.tel { color: var(--white); padding-left: 26px; border-left: 1px solid rgba(255,255,255,.16); }
+  .u-link :global(.ic) { width: 13px; height: 13px; }
+
+  /* bar */
+  .bar-in { display: flex; align-items: center; gap: 40px; height: var(--header-h); transition: height .45s var(--ease); }
+  .site-header.scrolled .bar-in { height: 72px; }
+  .brand { color: var(--gold); flex: none; }
+  .brand :global(.logo) { width: 150px; height: auto; display: block; transition: width .45s var(--ease); }
+  .site-header.scrolled .brand :global(.logo) { width: 132px; }
+
+  .primary-nav { flex: 1; }
+  .primary-nav ul { display: flex; gap: clamp(16px, 2vw, 32px); justify-content: center; }
+  .p-link {
+    position: relative; display: inline-block; padding: 8px 0; font-size: 15px; font-weight: 500; letter-spacing: .01em;
+    color: rgba(255,255,255,.88); transition: color .35s var(--ease);
+  }
+  .p-link:not([href]) { cursor: default; }
+  .p-link::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: var(--gold);
+    transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease);
+  }
+  .p-link:hover { color: var(--white); }
+  .p-link:hover::after { transform: scaleX(1); transform-origin: left; }
+  .p-link.active { color: var(--gold); }
+  .p-link.active::after { transform: scaleX(1); }
+  .primary-nav ul:hover .p-link:not(:hover) { color: rgba(255,255,255,.5); }
+
+  .bar-cta { display: flex; align-items: center; gap: 16px; }
+  .btn-sm { padding: 13px 20px; font-size: 14px; }
+
+  .burger { display: none; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: transparent; position: relative; }
+  .burger span { position: absolute; left: 14px; right: 14px; height: 1.5px; background: var(--white); transition: transform .45s var(--ease), top .45s var(--ease); }
+  .burger span:first-child { top: 19px; }
+  .burger span:last-child { top: 27px; }
+  .menu-open .burger span:first-child { top: 23px; transform: rotate(45deg); }
+  .menu-open .burger span:last-child { top: 23px; transform: rotate(-45deg); }
+
+  /* mobile menu */
+  .mobile-menu {
+    position: fixed; inset: 0; top: 72px; background: var(--teal); overflow-y: auto;
+    clip-path: inset(0 0 100% 0); visibility: hidden;
+    transition: clip-path .7s var(--ease), visibility 0s linear .7s;
+  }
+  .menu-open .mobile-menu { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .7s var(--ease); }
+  .mm-in { padding-block: 32px 48px; display: flex; flex-direction: column; gap: 36px; min-height: 100%; }
+  .mm-primary li, .mm-secondary li { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i) * 45ms + .15s); }
+  .menu-open .mm-primary li, .menu-open .mm-secondary li { opacity: 1; transform: none; }
+  .mm-primary a { display: flex; align-items: baseline; gap: 16px; font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 8vw, 48px); line-height: 1.25; color: var(--white); padding-block: 4px; }
+  .mm-primary a.active { color: var(--gold); }
+  .mm-primary .idx { font-size: 13px; width: 24px; }
+  .mm-secondary { display: flex; flex-wrap: wrap; gap: 10px 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.14); }
+  .mm-secondary a { color: rgba(255,255,255,.7); font-size: 15px; }
+  .mm-foot { margin-top: auto; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; color: var(--gold-3); }
+  .mm-foot .btn { margin-top: 12px; }
+
+  @media (max-width: 1180px) {
+    .primary-nav, .utility { display: none; }
+    .burger { display: block; }
+    .bar-in { height: 72px; justify-content: space-between; }
+    .brand :global(.logo) { width: 132px; }
+  }
+  @media (max-width: 560px) {
+    .bar-cta .btn-sm { display: none; }
+  }
+</style>
