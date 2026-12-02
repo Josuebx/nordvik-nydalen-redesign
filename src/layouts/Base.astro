@@ -30,16 +30,12 @@ const { title = 'Nordvik Nydalen', description = 'Nordvik Nydalen – eiendomsme
 
     <script is:inline>
       (() => {
-        // Header: solid after hero, hides on scroll down, shows on scroll up
+        // Header: always visible, turns solid after the hero
         const header = document.querySelector('[data-header]');
         let lastY = window.scrollY;
         const onScroll = () => {
           const y = window.scrollY;
           header.classList.toggle('scrolled', y > 40);
-          if (!header.classList.contains('menu-open')) {
-            header.classList.toggle('hide', y > 400 && y > lastY + 2);
-            if (y < lastY - 2) header.classList.remove('hide');
-          }
           lastY = y;
         };
         window.addEventListener('scroll', onScroll, { passive: true });
